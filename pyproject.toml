@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77.0.3", "wheel"]
+requires = ["setuptools>=84.2.1", "wheel>=0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -26,9 +26,9 @@ license-files = ["LICENSE"]
 keywords = ["llm", "ai", "gpt", "openai", "anthropic", "claude", "gemini", "tool", "function-calling", "schemas", "pydantic", "json"]
 readme = "README.md"
 dependencies=[
-    "pydantic>=2.7.1",
-    "jsonschema>=4.22.0",
-    "typing_extensions>=4.12"
+    "pydantic>=2.14.4",
+    "jsonschema>=4.26.0",
+    "typing_extensions>=4.16.0"
 ]
 
 [project.urls]
@@ -38,7 +38,7 @@ Repository = "https://github.com/carlosplanchon/llm-pydantic-tools.git"
 packages = ["llm_pydantic_tools"]
 
 [dependency-groups]
-dev = ["pytest>=8", "mypy>=2", "types-jsonschema>=4.22"]
+dev = ["pytest>=9.2.0", "mypy>=2.4.1", "types-jsonschema>=4.26.0.20261006"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

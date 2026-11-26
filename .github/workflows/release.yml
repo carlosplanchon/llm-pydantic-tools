@@ -30,7 +30,7 @@ jobs:
             echo "::error::Tag v$tag does not match pyproject.toml version $pkg. Commit the version bump, then re-tag that commit."
             exit 1
           fi
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: false
       - name: Build sdist and wheel
@@ -51,7 +51,7 @@ jobs:
     permissions:
       id-token: write   # required for PyPI trusted publishing (OIDC), no stored token
     steps:
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: false
       - uses: actions/download-artifact@v8
