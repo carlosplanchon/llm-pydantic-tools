@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Every Monday, so that a new release of a dependency that breaks the package
+  # shows up here before a user runs into it.
+  schedule:
+    - cron: "7 5 * * 1"
 
 # Cancel superseded runs on the same ref to save minutes.
 concurrency:
@@ -49,6 +53,26 @@ jobs:
         with:
           enable-cache: true
           python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: uv sync --group dev
+      - name: Run tests
+        run: uv run pytest
+
+  lowest-direct:
+    # The lowest release that pyproject.toml allows of each direct dependency, on
+    # the oldest supported Python. The other jobs install newer ones, so a lower
+    # bound that stopped working would go unnoticed.
+    runs-on: ubuntu-latest
+    env:
+      UV_RESOLUTION: lowest-direct
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+          # Its own cache, as it installs other versions than the jobs above.
+          cache-suffix: lowest-direct
+          python-version: "3.11"
       - name: Install dependencies
         run: uv sync --group dev
       - name: Run tests
