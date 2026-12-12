@@ -8,7 +8,7 @@ Turn Pydantic models into function-calling tools. `llm-pydantic-tools` converts 
 [![PyPI version](https://img.shields.io/pypi/v/llm-pydantic-tools.svg)](https://pypi.org/project/llm-pydantic-tools/)
 [![Python versions](https://img.shields.io/pypi/pyversions/llm-pydantic-tools.svg)](https://pypi.org/project/llm-pydantic-tools/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/carlosplanchon/llm-pydantic-tools)
+[![DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-0394de.svg?labelColor=1e1b1b)](https://deepwiki.com/carlosplanchon/llm-pydantic-tools)
 
 ## Features
 
